@@ -1,0 +1,320 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/css.css to edit this template
+*/
+/* 
+    Created on : 31 Jul 2024, 8:25:15 pm
+    Author     : khinm
+*/
+:root {
+    --header-height: 3.5rem;
+
+    /*========== Colors ==========*/
+    /*Color mode HSL(hue, saturation, lightness)*/
+    /*
+          Purple: hsl(250, 66%, 75%)
+          Blue: hsl(207, 90%, 72%)
+          Pink: hsl(356, 66%, 75%)
+          Teal: hsl(174, 63%, 62%)
+    */
+    --first-hue: 199;
+    --sat: 92%;
+    --lig: 56%;
+    --second-hue: 219;
+    --first-color: hsl(var(--first-hue), var(--sat), var(--lig));
+    --first-color-alt: hsl(var(--first-hue), var(--sat), 68%); /* -4% */
+    --title-color: hsl(var(--second-hue), 15%, 95%);
+    --text-color: hsl(var(--second-hue), 8%, 75%);
+    --text-color-light: hsl(var(--second-hue), 4%, 55%);
+    --body-color: hsl(var(--second-hue), 48%, 8%);
+    --container-color: hsl(var(--second-hue), 32%, 12%);
+
+    /*========== Font and typography ==========*/
+    /*.5rem = 8px | 1rem = 16px ...*/
+    --body-font: 'Poppins', sans-serif;
+    --biggest-font-size: 1.75rem;
+    --h1-font-size: 1.5rem;
+    --h2-font-size: 1.25rem;
+    --h3-font-size: 1rem;
+    --normal-font-size: .938rem;
+    --small-font-size: .813rem;
+    --smaller-font-size: .75rem;
+    --tiny-font-size: .625rem;
+
+    /*========== Font weight ==========*/
+    --font-medium: 500;
+    --font-semibold: 600;
+
+    /*========== z index ==========*/
+    --z-tooltip: 10;
+    --z-fixed: 100;
+    --z-modal: 1000;
+}
+body.light-theme {
+    --title-color: hsl(var(--second-hue), 15%, 15%);
+    --text-color: hsl(var(--second-hue), 8%, 35%);
+    --body-color: hsl(var(--second-hue), 100%,99%);
+    --container-color: #fff;
+}
+/*========== 
+    Color changes in some parts of 
+    the website, in light theme
+==========*/
+
+.light-theme #saveBtn, .light-theme .form-control, .light-theme.form-select
+.light-theme .form-control,.light-theme .form-select, .light-theme h2,.light-theme h4{
+    color: #000;
+}
+.light-theme .content, .light-theme .bookmark, .light-theme header {
+    box-shadow: 0 2px 8px hsla(var(--second-hue), 48%, 8%, 0.1);   
+}
+.light-theme .bookmark {
+    background: white;
+}
+.light-theme::-webkit-scrollbar {
+    background-color: hsl(var(--second-color), 8%, 66%);
+}
+
+.light-theme::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--second-hue), 8%, 54%);
+}
+
+.light-theme::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--second-hue), 8%,44%);
+}
+    
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+body, button {
+  font-family: var(--body-font);
+  font-size: var(--normal-font-size);
+}
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--body-color);
+    color: var(--text-color);
+    transition: .4s;
+}
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--body-color);
+    z-index: var(--z-fixed);
+    box-shadow: 0 2px 8px hsla(var(--second-hue), 48%, 8%, 0.1);
+    transition: .4s; /* for light mode animation */
+}
+
+.nav {
+    height: var(--header-height);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav__logo {
+    color: var(--first-color);
+    font-weight: var(--font-medium);
+    transition: 0.4s;
+    font-size: 20px;
+}
+
+.nav__logo:hover {
+    color: var(--first-color-alt);
+}
+label{
+    color: var(--text-color);
+}
+
+.main-container {
+    background: var(--container-color);
+    display: flex;
+    max-width: 800px;
+    width: 100%;
+    height: 550px;
+    margin: auto;
+    justify-self: center;
+    align-self: center;
+    border-radius: 20px;
+    box-shadow: 0 0 5px 5px rgba(0, 0, 0, 0.2);
+}
+
+.sign_out{
+    background: transparent;
+    color: var(--text-color);
+    width: 110px;
+    height: 35px;
+    font-weight: bold;
+    margin-left: 10px;
+    border: none;
+}
+.sign_out:hover{
+    color: var(--first-color);
+}
+.change-theme {
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.change-theme:hover {
+    color: var(--first-color);
+}
+.main {
+        overflow: hidden;
+        width: 100%;
+      }
+.sidebar {
+    display: flex;
+    width: 200px;
+    background-color: transparent;
+    border-bottom-left-radius: 20px;
+    border-top-left-radius: 20px;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.bookmark {
+    font-size: 15px;
+    font-weight: bold;
+    width: 70%;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+    
+}
+
+.personal_info, .school-details, .contact_info{
+    background: black;
+    border-top: 2px solid hsla(var(--first-hue), var(--sat), var(--lig), 1);
+    border-top-right-radius: 10px;
+}
+
+.bookmark.active {
+    width: 90%;
+        
+}
+
+.content {
+    margin-top: 15px;
+    margin-bottom: 15px;
+    flex: 1;
+    padding: 25px;
+    padding-top: 15px;
+    border-radius: 20px;
+    border: 2px solid hsla(var(--first-hue), var(--sat), var(--lig), 1);
+    background: var(--body-color);    
+}
+
+.form-section {
+    display: none;
+    height: 0;
+    overflow: hidden;
+    transition: height 0.3s ease;
+}
+
+.form-section.active {
+    display: block;
+    height: auto; 
+}
+
+form label {
+    display: block;
+    margin: 10px 0 5px;
+}
+
+.form-label{
+    font-size: 0.8em;
+}
+.btn{
+    width: 90px;
+    font-size: 0.8em;
+}
+
+.form-control,.form-select{
+    width: 90%;
+    padding: 8px;
+    margin: auto;
+    border-top-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    border-top-right-radius: 0px;
+    border-bottom-left-radius: 0px;
+    background-color: var(--container-color);
+    color: #fff;
+}
+label i{
+    margin-right: 5px;
+    color: hsla(var(--first-hue), var(--sat), var(--lig), 1);
+}
+
+#fileButton, #cameraButton,#cameraButton i,#fileButton i{
+    border-radius: 30px;
+    background: var(--first-color);
+    color: var(--body-color);
+    margin-right: 0px;
+}
+
+#saveBtn {
+    border-radius: 30px;
+    background: var(--body-color);
+    color: white;
+    align-self: center;
+    border: 2px solid var(--first-color);
+    width: 50%;
+    margin-left: 25%;
+}
+
+#saveBtn:hover {
+    transform: translateZ(10px);
+    background-color: var(--first-color);
+    color: var(--body-color);
+}
+
+#profileImage {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+        }
+        
+#videoPreview{
+    width: 320px;
+    height: 240px;
+    border: 1px solid #ccc;
+    margin-top: 10px;
+}
+
+.profile-photo img{
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin: 0px 20px;
+    border: #001B48 solid 1px;
+}
+
+.profile-photo div{
+    width: 70%;
+    margin-right: 20px;
+}
+
+.profile-photo div p{
+    color: #001B48;
+}
+
+.input-group-text {
+    font-size: 1em; /* Adjust the font size as needed */
+    height:40px;
+    border: none;
+}
+
+h2, h4{
+    color: #fff;
+}
+
+
